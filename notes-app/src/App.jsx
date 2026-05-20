@@ -1,9 +1,16 @@
 import NoteForm from "./components/NoteForm";
-import { useState } from "react";
+import { useState, useEffect} from "react";
 import NoteList from "./components/NoteList";
 
 const App = () => {
-  const [notes, setNotes] = useState([]);
+  const [notes, setNotes] = useState(() =>{
+    const notes = JSON.parse(localStorage.getItem('notes'));
+    return notes || []
+  });
+  useEffect(() => {
+    localStorage.setItem('notes', JSON.stringify(notes))
+  }, [notes]);
+
   const deleteNote = (id) => {
     setNotes(notes.filter((note) => note.id !== id));
   };
